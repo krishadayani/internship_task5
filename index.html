@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Blog Platform</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d6efd'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='28' fill='white' font-family='Arial'%3EB%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>My Blog</h1>
+        </header>
+
+        <section class="blog-form" aria-labelledby="create-post-heading">
+            <h2 id="create-post-heading" class="sr-only">Create a post</h2>
+            <label class="field">
+                <span class="label">Title</span>
+                <input type="text" id="title" placeholder="Enter blog title" required />
+            </label>
+
+            <label class="field">
+                <span class="label">Content</span>
+                <textarea id="content" placeholder="Write your blog content..." rows="5" required></textarea>
+            </label>
+
+            <label class="field">
+                <span class="label">Images (optional)</span>
+                <input type="file" id="images" accept="image/*" multiple />
+            </label>
+
+            <div id="image-previews" class="preview-grid" aria-live="polite"></div>
+
+            <div class="actions">
+                <button id="publishBtn" class="primary">Publish</button>
+                <button id="clearAllBtn" class="ghost" title="Delete all posts">Clear All</button>
+            </div>
+        </section>
+
+        <section aria-labelledby="all-posts-heading">
+            <h2 id="all-posts-heading" class="sr-only">All Posts</h2>
+            <div id="posts" class="posts"></div>
+        </section>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>

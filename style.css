@@ -1,0 +1,263 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f4f6f8;
+    --card: #fff;
+    --text: #222;
+    --muted: #666;
+    --border: #e5e7eb;
+    --primary: #0d6efd;
+    --primary-dark: #0b5ed7;
+    --danger: #dc3545;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 900px;
+    margin: 24px auto;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
+}
+
+.header h1 {
+    text-align: center;
+    margin: 8px 0 16px;
+}
+
+h2 {
+    margin: 20px 0 12px;
+}
+
+.blog-form {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+.label {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+input[type="text"],
+textarea,
+input[type="file"] {
+    width: 100%;
+    padding: 12px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 16px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+button {
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 8px;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+}
+
+button.primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+button.primary:hover {
+    background: var(--primary-dark);
+}
+
+button.ghost {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--muted);
+}
+
+button.ghost:hover {
+    border-color: #cbd5e1;
+    color: #333;
+}
+
+button.danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+}
+
+.preview {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fafafa;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+}
+
+.preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.posts {
+    display: grid;
+    gap: 16px;
+}
+
+.post {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+.post-title {
+    margin: 0;
+    font-size: 20px;
+}
+
+.post-meta {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform .35s ease;
+}
+
+.carousel img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+    background: #f6f7f9;
+}
+
+.carousel-controls {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+}
+
+.carousel button {
+    pointer-events: all;
+    background: rgba(0, 0, 0, .45);
+    color: #fff;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+}
+
+.carousel button:hover {
+    background: rgba(0, 0, 0, .6);
+}
+
+.carousel-indicators {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #e5e7eb;
+}
+
+.dot.active {
+    background: #111827;
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 10px 8px 24px;
+}
+
+@media (max-width: 640px) {
+    .carousel img {
+        height: 240px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+        transition: none;
+    }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
